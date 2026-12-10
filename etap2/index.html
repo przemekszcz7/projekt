@@ -6,6 +6,7 @@
 <meta name="claude:search" content="Podstrona edukacyjna Etap 2 projektu Kierunek Online marki NEXTLEVEL: marketing afiliacyjny, programy partnerskie, platforma eBrokerPartner, czytanie regulaminów kampanii, przykładowy kalkulator prowizji i potwierdzenie zapoznania się z materiałem. Ciemny panel szkoleniowy z boczną nawigacją.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<link rel="icon" href="../zdjecia/logo.png">
 <style>
 :root{--bg:#0b1020;--bg2:#121a33;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--tx:#f3f6ff;--mute:#a9b4d0;--teal:#2dd4bf;--blue:#4f8cff;--vio:#8b5cf6;--bad:#ff8a8a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -82,7 +83,8 @@ const CONFIG={
 };
 /* ======================== */
 const $=s=>document.querySelector(s);
-const BRAND=()=>`<span style="display:inline-flex;align-items:center;gap:8px"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs><path d="M3 25h6v-7h6v-7h6V5M16 9l5-5 5 5" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="letter-spacing:.16em;color:#f3f6ff">NEXT<span style="background:linear-gradient(90deg,#2dd4bf,#4f8cff);-webkit-background-clip:text;background-clip:text;color:transparent">LEVEL</span></b><span style="color:var(--mute)">· Kierunek Online</span></span>`;
+const BRAND=()=>BRAND0().replace(/<svg /,`<img src="../zdjecia/logo.png" alt="" width="24" height="24" style="object-fit:contain" onerror="this.style.display='none';this.nextElementSibling.style.display=''"><svg style="display:none" `);
+const BRAND0=()=>`<span style="display:inline-flex;align-items:center;gap:8px"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs><path d="M3 25h6v-7h6v-7h6V5M16 9l5-5 5 5" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="letter-spacing:.16em;color:#f3f6ff">NEXT<span style="background:linear-gradient(90deg,#2dd4bf,#4f8cff);-webkit-background-clip:text;background-clip:text;color:transparent">LEVEL</span></b><span style="color:var(--mute)">· Kierunek Online</span></span>`;
 $("#brand").innerHTML=BRAND();$("#fb").innerHTML=BRAND();
 const cd=(i,t,p)=>`<div class="c"><div class="ic">${i}</div><h3>${t}</h3><p>${p}</p></div>`;
 const WARN="To wyłącznie przykład matematyczny. Rzeczywista wysokość prowizji zależy od aktualnej kampanii, warunków reklamodawcy oraz zaakceptowanych wyników. Nie stanowi prognozy ani gwarancji zarobku.";

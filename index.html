@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Prezentacja projektu – współpraca prowizyjna online</title>
+<meta name="claude:search" content="Interaktywna prezentacja w 9 ekranach z ekranem powitalnym, opcjonalnym imieniem i podsumowaniem o współpracy prowizyjnej online w ciemnym, nowoczesnym stylu. Zawiera porównanie pracy godzinowej z prowizyjną, kalkulator przykładowych prowizji, oś czasu wdrożenia, krótką ankietę i przycisk SMS do lidera. Przypomina webinar lub landing page w formie slajdów.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#0b1020;--bg2:#121a33;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--tx:#f3f6ff;--mute:#a9b4d0;--teal:#2dd4bf;--blue:#4f8cff;--vio:#8b5cf6;--bad:#ff8a8a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.28),transparent),radial-gradient(800px 500px at -10% 10%,rgba(45,212,191,.16),transparent),var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;backdrop-filter:blur(14px);background:rgba(11,16,32,.7);border-bottom:1px solid var(--line)}
+.top div.in{max-width:900px;margin:auto;padding:10px 18px;display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.bar{height:3px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--blue),var(--vio));transition:width .5s}
+main{max-width:900px;margin:auto;padding:28px 18px 120px}
+.scr{animation:in .5s ease both}@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h1{font-size:clamp(30px,8vw,56px);line-height:1.05;margin:.2em 0 .3em;letter-spacing:-.02em;text-transform:uppercase}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--blue),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:20px;margin:1.4em 0 .5em}
+.sub{font-size:clamp(17px,4.4vw,22px);font-weight:600;color:#dfe6ff}
+p{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;backdrop-filter:blur(10px);transition:.25s}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid .card:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 10px 40px -12px rgba(45,212,191,.45)}
+.card h3{margin:.2em 0;font-size:17px}.card p{margin:.3em 0 0;font-size:14.5px}
+.ic{font-size:26px}
+.hero{margin:22px 0;height:200px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(79,140,255,.25),rgba(139,92,246,.25));position:relative;overflow:hidden;display:grid;place-items:center}
+.hero .scrn{width:72%;max-width:380px;height:130px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);padding:12px;display:flex;align-items:flex-end;gap:7px}
+.hero .scrn i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(var(--teal),var(--blue));animation:g 2.4s ease-in-out infinite alternate}
+.hero .scrn i:nth-child(1){height:30%}.hero .scrn i:nth-child(2){height:45%;animation-delay:.2s}.hero .scrn i:nth-child(3){height:38%;animation-delay:.4s}.hero .scrn i:nth-child(4){height:70%;animation-delay:.6s}.hero .scrn i:nth-child(5){height:85%;animation-delay:.8s}
+@keyframes g{to{filter:brightness(1.4);transform:scaleY(1.12);transform-origin:bottom}}
+.hero small{position:absolute;bottom:10px;color:var(--mute);font-size:12px}
+.versus{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.versus .card ul{padding-left:18px;color:var(--mute);font-size:14.5px}
+.versus .hl{border-color:var(--teal);background:linear-gradient(160deg,rgba(45,212,191,.16),rgba(139,92,246,.14));box-shadow:0 0 50px -15px var(--teal)}
+.slogan{font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.cmp{margin-top:18px}.row{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px;color:var(--mute)}
+.row b{width:92px;flex:none;color:var(--tx)}.track{flex:1;height:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:9px;transition:width 1.6s ease}
+.flow{display:grid;gap:8px;margin-top:14px}.step{display:flex;gap:12px;align-items:center;padding:12px 14px;opacity:0;transform:translateX(-14px);animation:in2 .5s ease forwards}
+@keyframes in2{to{opacity:1;transform:none}}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),var(--vio));font-weight:700;color:#06101f}
+.step span{font-size:14.5px;color:var(--tx)}
+.link{width:2px;height:10px;margin-left:30px;background:linear-gradient(var(--teal),transparent)}
+input[type=range]{width:100%;accent-color:var(--teal);height:32px}
+.calc .res{font-size:clamp(28px,8vw,42px);font-weight:800;color:var(--teal)}
+.fine{font-size:12.5px;color:var(--mute)}
+.btn{appearance:none;border:0;cursor:pointer;font:700 15px/1 inherit;font-family:inherit;color:#06101f;padding:16px 26px;border-radius:14px;background:linear-gradient(90deg,var(--teal),var(--blue));transition:.2s;text-decoration:none;display:inline-block;text-align:center;min-height:48px}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 10px 30px -8px var(--teal)}.btn:active{transform:scale(.97)}
+.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+.btn.big{width:100%;font-size:18px;padding:20px}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.tl{display:grid;gap:10px}.tl details{padding:0}.tl summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;gap:12px;align-items:center;font-weight:700}
+.tl summary::-webkit-details-marker{display:none}.tl summary::after{content:"+";margin-left:auto;color:var(--teal);font-size:22px}
+.tl details[open] summary::after{content:"–"}.tl details p{padding:0 18px 16px;margin:0}
+.q{margin:12px 0}.q p{color:var(--tx);margin:0 0 10px}.opts{display:flex;gap:10px}
+.opts button{flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--tx);font:600 15px inherit;font-family:inherit;cursor:pointer;min-height:46px}
+.opts button.on{background:linear-gradient(90deg,var(--teal),var(--blue));color:#06101f;border-color:transparent}
+.ok{border-color:var(--teal)}.note{color:#ffd9a0;font-size:14px}
+.info{border-left:4px solid var(--vio);background:rgba(139,92,246,.1)}
+.info p{color:#dfe6ff;font-size:14.5px}
+.err{color:var(--bad);font-size:14px;min-height:20px}
+.nav{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 40%);z-index:4}
+.nav div{max-width:900px;margin:auto;display:flex;gap:10px}.nav .btn{flex:1}
+.date{display:flex;align-items:center;gap:14px}.date .big{font-size:26px;font-weight:800}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(520px 420px at 20% 30%,rgba(79,140,255,.2),transparent),radial-gradient(520px 420px at 80% 70%,rgba(139,92,246,.2),transparent);animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,3%) scale(1.12)}}
+.scr>*,.grid>.card{animation:in .6s ease backwards}
+.hero .scrn{transform:translate(calc(var(--px,0)*14px),calc(var(--py,0)*10px));transition:transform .3s}
+.fld{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);font:inherit;margin-top:6px}
+.qk{display:flex;gap:6px;flex-wrap:wrap}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;margin:12px 0}.bars i{flex:1;border-radius:4px 4px 0 0;background:var(--line);transition:background .4s,box-shadow .4s}.bars i.on{background:linear-gradient(var(--teal),var(--blue));box-shadow:0 0 12px -2px var(--teal)}
+.versus .card{cursor:pointer}.versus .dim{opacity:.5;transform:scale(.97)}
+.versus ul{max-height:0;overflow:hidden;opacity:0;transition:max-height .5s,opacity .5s;margin:0}.versus .open ul{max-height:400px;opacity:1;margin:.6em 0}
+.opts button{transition:.25s}.opts button.on{animation:pop .4s}@keyframes pop{50%{transform:scale(1.07);box-shadow:0 0 24px -4px var(--teal)}}
+.ans{font-weight:800;color:var(--mute)}.ans.y{color:var(--teal)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.step{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><span>Prezentacja projektu</span><span id="cnt">1 / 7</span></div><div class="bar"><i id="pb"></i></div></div>
+<main id="app"></main>
+<div class="nav"><div><button class="btn g" id="back">← Wstecz</button><button class="btn" id="next">Dalej →</button></div></div>
+<script>
+/* ===== KONFIGURACJA – edytuj tylko tutaj ===== */
+const CONFIG={
+  leaderPhone:"+48000000000",          // ← wpisz numer lidera (format +48XXXXXXXXX)
+  startDate:"2026-12-17",              // ← data najbliższego wdrożenia (RRRR-MM-DD)
+  startTime:"18:00",                   // ← godzina rozpoczęcia
+  exampleCommission:300,                // ← PRZYKŁADOWA prowizja (zł) do kalkulatora
+  maxResults:20,
+  smsText:"Dzień dobry, zapoznałem/am się z prezentacją projektu i chciałbym/chciałabym przejść do kolejnego etapu. Proszę o instrukcję."
+};
+/* ============================================= */
+const TOTAL=9;let cur=0,ans={};
+try{cur=Math.min(TOTAL-1,+sessionStorage.getItem("scr")||0);ans=JSON.parse(sessionStorage.getItem("ans")||"{}")}catch(e){}
+const $=s=>document.querySelector(s);
+const save=()=>{try{sessionStorage.setItem("scr",cur);sessionStorage.setItem("ans",JSON.stringify(ans))}catch(e){}};
+const card=(i,t,p)=>`<div class="card"><div class="ic">${i}</div><h3>${t}</h3><p>${p}</p></div>`;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let NAME="";try{NAME=sessionStorage.getItem("nm")||""}catch(e){}
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n.toLocaleString("pl-PL")+" zł";
+const INTRO=()=>`<div style="min-height:62vh;display:flex;flex-direction:column;justify-content:center"><p class="fine" style="letter-spacing:.2em;text-transform:uppercase">Prezentacja projektu · ok. 5 minut</p><h1>Witaj${NAME?", "+esc(NAME):""}!<br><em>Zaczynamy prezentację</em></h1><p class="sub">Poznaj model współpracy prowizyjnej – krok po kroku, we własnym tempie.</p><div class="card" style="margin:14px 0"><label for="nm" class="fine">Jak mamy się do Ciebie zwracać? (opcjonalnie – imię nie jest wymagane)</label><input id="nm" class="fld" maxlength="30" autocomplete="given-name" placeholder="Twoje imię" value="${esc(NAME)}"></div><button class="btn big" onclick="go(1)">WEJDŹ NA PREZENTACJĘ</button></div>`;
+const SUMMARY=()=>{const Q=["Około 2–3 godzin na początkowe wdrożenie","Samodzielne poznawanie narzędzi i działania promocyjne","Świadomość, że wynagrodzenie nie jest gwarantowane"];
+return`<h1>${NAME?esc(NAME)+", oto ":"Oto "}<em>Twoje podsumowanie</em></h1><div class="grid">
+${card("🧩","Model współpracy","Współpraca prowizyjna zamiast stawki godzinowej – rozliczenie na podstawie zaakceptowanych wyników.")}
+${card("💰","Zasady prowizyjne",`Przykład: ${fmt(CONFIG.exampleCommission)} za wynik. Rzeczywiste stawki zależą od kampanii i regulaminu; dochód nie jest gwarantowany.`)}
+${card("🗺️","Etapy wdrożenia","Projekt, oferty partnerskie, teoria i narzędzia, społeczność i wsparcie.")}
+${card("⏳","Czas startu","Początkowe wdrożenie to orientacyjnie 2–3 godziny.")}</div>
+<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Twoje odpowiedzi</h3>${Q.map((x,i)=>`<div class="row"><b style="width:auto;flex:1;font-weight:500">${x}</b><span class="ans ${ans[i]=="TAK"?"y":""}">${ans[i]||"—"}</span></div>`).join("")}</div>`};
+function extra(){
+ document.querySelectorAll(".scr>*").forEach((e,i)=>e.style.animationDelay=i*.12+"s");
+ document.querySelectorAll(".grid>.card").forEach((e,i)=>e.style.animationDelay=.3+i*.12+"s");
+ const v=document.querySelectorAll(".versus>.card");
+ v.forEach(c=>{c.tabIndex=0;c.setAttribute("role","button");const t=()=>v.forEach(x=>{x.classList.toggle("open",x==c);x.classList.toggle("dim",x!=c)});c.onclick=t;c.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();t()}}});
+ if(v[1]){v[1].classList.add("open");v[0].classList.add("dim")}
+ const n=$("#nm");if(n)n.oninput=()=>{NAME=n.value.trim().slice(0,30);try{sessionStorage.setItem("nm",NAME)}catch(e){}};
+}
+addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});
+if(!RM)addEventListener("pointermove",e=>{const r=document.documentElement.style;r.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(2));r.setProperty("--py",(e.clientY/innerHeight-.5).toFixed(2))});
+const S=[
+INTRO,
+()=>`<h1>Twoja nowa możliwość <em>zaczyna się tutaj</em></h1>
+<p class="sub">Nie ograniczaj swoich możliwości do jednej stawki godzinowej. Poznaj model, w którym liczą się wyniki.</p>
+<div class="hero"><div class="scrn"><i></i><i></i><i></i><i></i><i></i></div><small>Ilustracja poglądowa</small></div>
+<p>Internet otworzył zupełnie nowe możliwości współpracy z firmami.</p>
+<p>Dzisiaj nie musisz tworzyć własnego produktu, prowadzić sklepu ani posiadać dużego zaplecza, żeby rozpocząć działania online.</p>
+<p>Przygotowaliśmy uporządkowany proces, dzięki któremu poznasz narzędzia, oferty partnerów i sposób rozwijania własnych działań promocyjnych.</p>
+<p>To początek poznawania modelu, w którym wynagrodzenie jest powiązane z rezultatami, a nie wyłącznie z liczbą przepracowanych godzin.</p>
+<button class="btn big" onclick="go(2)">ROZPOCZNIJ PREZENTACJĘ</button>`,
+()=>`<h1>Nie sprzedawaj wyłącznie <em>swojego czasu</em></h1>
+<p class="sub">W tradycyjnym modelu wynagrodzenia zarabiasz przede wszystkim za przepracowany czas. Tutaj podstawą rozliczenia są zaakceptowane rezultaty.</p>
+<p class="fine">Kliknij kafelek, aby rozwinąć szczegóły wybranego modelu.</p><div class="versus">
+<div class="card"><h3>⏱ Tradycyjna praca godzinowa</h3><ul><li>Ustalona stawka za godzinę.</li><li>Określony grafik.</li><li>Wynagrodzenie zależne przede wszystkim od przepracowanego czasu.</li><li>Dodatkowy wysiłek nie zawsze przekłada się bezpośrednio na wyższą wypłatę.</li><li>Zarobki są ograniczone ustaloną stawką i liczbą godzin.</li></ul><b>Twój czas ma ustaloną stawkę.</b></div>
+<div class="card hl"><h3>🚀 Współpraca prowizyjna</h3><ul><li>Brak jednej stałej stawki godzinowej.</li><li>Rozliczenie na podstawie zaakceptowanych wyników.</li><li>Skuteczniejsze działania oznaczają wyższe prowizje zgodnie z zasadami programu.</li><li>Możliwość rozwijania skali działań.</li><li>Wynagrodzenie nie jest ograniczone wyłącznie liczbą przepracowanych godzin.</li></ul><b style="color:var(--teal)">Skuteczność ma znaczenie.</b></div></div>
+<div class="card cmp"><h3>Różnica w sposobie rozliczania (schemat poglądowy)</h3>
+<div class="row"><b>Godzinowo</b><div class="track"><i style="background:var(--mute)" data-w="40"></i></div></div>
+<div class="row"><b>Prowizyjnie</b><div class="track"><i style="background:linear-gradient(90deg,var(--teal),var(--vio))" data-w="92"></i></div></div>
+<p class="fine">Schemat ilustruje jedynie różnicę w zasadzie rozliczania – nie jest prognozą. Nie każdy uczestnik zarobi więcej niż na etacie. Nie gwarantujemy żadnego wyniku.</p></div>
+<p class="slogan" style="margin-top:20px;color:var(--tx)">Twój czas to nie jedyna miara Twojej wartości.<br>Tutaj liczą się wyniki.<br><span class="fine" style="text-transform:none;font-weight:400">Współpraca prowizyjna. Wynagrodzenie zależne od zaakceptowanych rezultatów.</span></p>`,
+()=>`<h1>Dlaczego ten model przyciąga <em>coraz więcej osób?</em></h1><div class="grid">
+${card("🕘","Brak sztywnej stawki godzinowej","Nie otrzymujesz jednej ustalonej kwoty za każdą godzinę. Wysokość prowizji zależy od zaakceptowanych rezultatów i warunków konkretnego programu.")}
+${card("🎯","Wyniki mają znaczenie","Skuteczniejsze działania promocyjne przekładają się na większą liczbę zaakceptowanych wyników, a tym samym wyższe prowizje.")}
+${card("🧭","Elastyczność","Samodzielnie organizujesz czas i rozwijasz swoje działania, z uwzględnieniem zasad poszczególnych programów partnerskich.")}
+${card("📦","Brak własnego produktu","Korzystasz z ofert firm, które posiadają własne produkty, usługi i systemy partnerskie.")}
+${card("📈","Możliwość rozwoju","Poznajesz nowe narzędzia, platformy, sposoby promocji i kolejne programy partnerskie.")}
+${card("🤝","Wsparcie i materiały","Otrzymujesz uporządkowane materiały wdrożeniowe, instrukcje i dostęp do społeczności uczestników.")}</div>`,
+()=>{const st=["Firma udostępnia ofertę partnerską.","Partner promuje ofertę zgodnie z regulaminem.","Zainteresowana osoba samodzielnie przechodzi na oficjalną stronę firmy.","Operator weryfikuje spełnienie warunków.","Za zaakceptowane działania naliczana jest prowizja zgodnie z zasadami programu."],ic=["🏢","📣","🌐","🔍","💳"];
+return`<h1>Proste zasady. <em>Konkretny model rozliczeń.</em></h1><div class="flow">${st.map((t,i)=>`${i?'<div class="link"></div>':''}<div class="card step" style="animation-delay:${i*.25}s"><div class="n">${i+1}</div><span>${ic[i]} ${t}</span></div>`).join("")}</div>
+<h2>Jak wygląda potencjał wyników?</h2><div class="card calc">
+<label for="rn">Liczba zaakceptowanych wyników</label><div style="display:flex;gap:10px;align-items:center;margin:6px 0;flex-wrap:wrap"><input id="rn" class="fld" type="number" inputmode="numeric" min="0" max="${CONFIG.maxResults}" value="5" style="max-width:100px;margin:0"><div class="qk">${[1,3,5,10,20].filter(n=>n<=CONFIG.maxResults).map(n=>`<button class="btn g" data-n="${n}" style="padding:12px 16px;min-height:44px">${n}</button>`).join("")}</div></div><input id="rg" type="range" aria-label="Liczba zaakceptowanych wyników" min="0" max="${CONFIG.maxResults}" value="5">
+<p class="fine" style="margin:6px 0">Liczba zaakceptowanych wyników × przykładowa prowizja (<span id="pc">${CONFIG.exampleCommission}</span> zł) = przykładowa wartość prowizji</p>
+<div class="res" id="rs" aria-live="polite">1 500 zł</div><div class="bars" id="bars" aria-hidden="true">${Array.from({length:CONFIG.maxResults},(_,i)=>`<i style="height:${(i+1)/CONFIG.maxResults*100}%"></i>`).join("")}</div><p class="fine">Przykładowe wyliczenie dla jednego scenariusza (${fmt(CONFIG.exampleCommission)} za zaakceptowany wynik) – to nie są rzeczywiste zarobki ani prognoza. Stawki zależą od kampanii, aktualnych warunków programu i zaakceptowania konwersji przez reklamodawcę. Dochód nie jest gwarantowany.</p></div>
+<div class="card info" style="margin-top:14px"><p style="margin:0">Rzeczywista wysokość prowizji zależy od kampanii, jej regulaminu i liczby zaakceptowanych działań. Nie wszystkie działania zostają zaakceptowane. Dochód nie jest gwarantowany.</p></div>`},
+()=>{const t=[["Poznanie projektu","Poznajesz model współpracy, zasady działania i dostępne możliwości."],["Poznanie ofert partnerskich","Zapoznajesz się z konkretnymi ofertami, ich regulaminami i warunkami."],["Teoria i narzędzia","Poznajesz programy partnerskie, linki promocyjne i sposób rozliczania wyników."],["Społeczność i wsparcie","Dołączasz do Discorda, poznajesz kanały komunikacji i otrzymujesz dalsze materiały."]];
+return`<h1>Nie musisz zaczynać <em>od zera</em></h1><p class="sub">Przygotowaliśmy uporządkowany proces, który przeprowadzi Cię przez najważniejsze zagadnienia.</p><div class="tl">${t.map((x,i)=>`<details class="card"${i==0?" open":""}><summary><span class="step n" style="opacity:1;transform:none;animation:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),var(--vio));color:#06101f">${i+1}</span>Etap ${i+1} — ${x[0]}</summary><p>${x[1]}</p></details>`).join("")}</div>`},
+()=>{const q=["Czy jesteś gotowy/a przeznaczyć około 2–3 godzin na początkowe wdrożenie?","Czy odpowiada Ci samodzielne poznawanie narzędzi internetowych i realizowanie działań promocyjnych?","Czy rozumiesz, że jest to dobrowolna współpraca prowizyjna, a wynagrodzenie zależy od zaakceptowanych wyników i nie jest gwarantowane?"];
+return`<h1>Zanim <em>przejdziesz dalej</em></h1>${q.map((x,i)=>`<div class="card q"><p><b>${i+1}.</b> ${x}</p><div class="opts">${["TAK","NIE"].map(a=>`<button data-q="${i}" data-a="${a}" class="${ans[i]==a?"on":""}">${a}</button>`).join("")}</div></div>`).join("")}<div id="qm"></div>`},
+SUMMARY,
+()=>{const d=new Date(CONFIG.startDate+"T"+CONFIG.startTime),okd=!isNaN(d)&&d>new Date(),ds=isNaN(d)?"":d.toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+return`<h1>Prezentacja zakończona. <em>Czas na kolejny krok.</em></h1><p class="sub">${NAME?esc(NAME)+", teraz":"Teraz"} czas na indywidualny kontakt.</p>
+<p>Poznałeś/aś już podstawy projektu i model współpracy. Jeśli chcesz przejść dalej, skontaktuj się z liderem, aby otrzymać instrukcję kolejnego etapu.</p><p>Otrzymasz instrukcję kolejnego etapu, aktualne informacje i możliwość zadania pytań.</p><p>Kolejne materiały są przekazywane etapami, abyś mógł/mogła poznać cały proces w uporządkowany sposób.</p>
+<div class="card date" style="margin:16px 0"><div class="ic">📅</div><div><div class="fine">Najbliższy termin rozpoczęcia wdrożenia</div><div class="big">${okd?ds+", "+CONFIG.startTime:"Termin zostanie podany przez lidera"}</div></div></div>
+<div class="card info"><h3 style="margin-top:0">Ważne informacje o współpracy</h3><p>Projekt opiera się na dobrowolnej współpracy promocyjnej z partnerami biznesowymi. Uczestnicy poznają oferty partnerów i zasady ich promowania. Wynagrodzenie ma charakter prowizyjny i zależy od zaakceptowanych wyników zgodnie z regulaminami poszczególnych programów.</p><p>Projekt nie jest ofertą zatrudnienia na etat ani nie zapewnia stałej pensji. Nie gwarantuje określonych zarobków.</p><p style="margin-bottom:0">Skorzystanie z oferty partnera, w tym otwarcie rachunku bankowego, jest dobrowolną decyzją uczestnika. Przed podjęciem decyzji należy zapoznać się z warunkami konkretnej oferty.</p></div>
+<div style="display:grid;gap:10px;margin-top:18px"><a class="btn big" id="sms" href="#">NAPISZ DO LIDERA</a><button class="btn g" id="cp">Skopiuj wiadomość</button><div class="err" id="er" role="status"></div></div>
+<div class="card" style="margin-top:6px"><p class="fine" style="margin:0">Treść wiadomości:</p><p style="margin:4px 0 0;color:var(--tx)">${CONFIG.smsText}</p></div>`}
+];
+function render(){
+  $("#app").innerHTML=`<section class="scr">${S[cur]()}</section>`;
+  $("#cnt").textContent=`${cur+1} / ${TOTAL} · ok. ${Math.max(1,TOTAL-cur)} min`;$("#pb").style.width=((cur+1)/TOTAL*100)+"%";
+  $("#back").disabled=cur==0;$("#next").style.display=cur==TOTAL-1?"none":"";
+  $("#back").style.flex=cur==TOTAL-1?"1":"";
+  window.scrollTo({top:0,behavior:"smooth"});save();bind();
+}
+function go(n){cur=Math.max(0,Math.min(TOTAL-1,n));render()}
+$("#next").onclick=()=>go(cur+1);$("#back").onclick=()=>go(cur-1);
+function qmsg(){const m=$("#qm");if(!m)return;
+  if(Object.keys(ans).length<3){m.innerHTML="";return}
+  m.innerHTML=`<div class="card ok"><p style="margin:0;color:var(--tx)">Dziękujemy za odpowiedzi. Jeśli taki model współpracy odpowiada Twoim oczekiwaniom, możesz przejść do ostatniego kroku.</p>${ans[2]=="NIE"?'<p class="note" style="margin:8px 0 0">Pamiętaj: wynagrodzenie zależy od zaakceptowanych wyników i nie jest gwarantowane. Warto to rozważyć przed kontaktem z liderem.</p>':""}</div>`}
+function bind(){
+  extra();
+  document.querySelectorAll(".cmp .track i").forEach(i=>requestAnimationFrame(()=>setTimeout(()=>i.style.width=i.dataset.w+"%",120)));
+  const rg=$("#rg");if(rg){const rn=$("#rn"),bars=document.querySelectorAll("#bars i"),M=CONFIG.maxResults;let shown=5*CONFIG.exampleCommission,raf;
+    const set=v=>{v=Math.max(0,Math.min(M,Math.round(+v)||0));rg.value=v;rn.value=v;bars.forEach((b,i)=>b.classList.toggle("on",i<v));
+      const to=v*CONFIG.exampleCommission,from=shown,t0=performance.now();cancelAnimationFrame(raf);
+      const tick=t=>{const r=$("#rs");if(!r)return;const p=RM?1:Math.min(1,(t-t0)/600),e=1-Math.pow(1-p,3);shown=Math.round(from+(to-from)*e);r.textContent=fmt(shown);if(p<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)};
+    rg.oninput=()=>set(rg.value);rn.oninput=()=>{if(rn.value!=="")set(rn.value)};
+    document.querySelectorAll(".qk button").forEach(b=>b.onclick=()=>set(b.dataset.n));set(5)}
+  document.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{ans[b.dataset.q]=b.dataset.a;save();
+    document.querySelectorAll(`[data-q="${b.dataset.q}"]`).forEach(x=>x.classList.toggle("on",x==b));b.closest(".card").classList.add("ok");qmsg()});
+  qmsg();
+  const sms=$("#sms");if(sms){
+    const ph=CONFIG.leaderPhone.replace(/[^\d+]/g,""),valid=/^\+?\d{9,15}$/.test(ph)&&!/^\+?4?8?0{9}$/.test(ph);
+    sms.href="sms:"+ph+"?&body="+encodeURIComponent(CONFIG.smsText);
+    sms.onclick=e=>{if(!valid){e.preventDefault();$("#er").textContent="Numer lidera nie został jeszcze skonfigurowany. Skopiuj wiadomość i wyślij ją ręcznie."}};
+    $("#cp").onclick=async()=>{const er=$("#er");
+      try{await navigator.clipboard.writeText(CONFIG.smsText);er.style.color="var(--teal)";er.textContent="Wiadomość skopiowana.";return}catch(e){}
+      try{const t=document.createElement("textarea");t.value=CONFIG.smsText;document.body.appendChild(t);t.select();const ok=document.execCommand("copy");t.remove();
+        if(ok){er.style.color="var(--teal)";er.textContent="Wiadomość skopiowana.";return}}catch(e){}
+      er.style.color="var(--bad)";er.textContent="Nie udało się skopiować automatycznie. Zaznacz tekst wiadomości powyżej i skopiuj go ręcznie."};
+  }
+}
+render();
+</script>
+</body>
+</html>

@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8"><!DOCTYPE html>
-<html lang="pl">
-<head>
 <meta charset="utf-8">
 <title>NEXTLEVEL – Kierunek Online | Etap 1</title>
 <meta name="claude:search" content="Strona marki NEXTLEVEL: poczekalnia webinarowa projektu Kierunek Online z licznikiem do startu i automatycznie uruchamianą prezentacją Etap 1 (8 slajdów) o różnych modelach działania online i współpracy afiliacyjnej, z przejściem do Etapu 2. Ciemny, nowoczesny panel prezentacji.">
@@ -14,7 +11,7 @@
 :root{--bg:#0b1020;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--tx:#f3f6ff;--mute:#a9b4d0;--teal:#2dd4bf;--blue:#4f8cff;--vio:#8b5cf6;--bad:#ff8a8a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.28),transparent),radial-gradient(800px 500px at -10% 10%,rgba(45,212,191,.16),transparent),var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(520px 420px at 20% 30%,rgba(79,140,255,.2),transparent),radial-gradient(520px 420px at 80% 70%,rgba(139,92,246,.2),transparent);animation:drift 18s ease-in-out infinite alternate}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(520px 420px at 20% 30%,rgba(79,140,255,.2),transparent),radial-gradient(520px 420px at 80% 70%,rgba(139,92,246,.2),transparent);}
 @keyframes drift{to{transform:translate(4%,3%) scale(1.12)}}
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;backdrop-filter:blur(14px);background:rgba(11,16,32,.7);border-bottom:1px solid var(--line)}
 .top .in{max-width:900px;margin:auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
@@ -65,10 +62,11 @@ footer{max-width:900px;margin:auto;padding:24px 18px 110px;border-top:1px solid 
 const CONFIG={
   leaderPhone:"+48661552316",
   schedule:[], // terminy prezentacji (ISO ze strefą: +01:00 zimą, +02:00 latem)
-  presentationMin:15,                       // przewidywany czas (min)
+  presentationMin:15,
+  accessMin:60,                             // jak długo po godzinie startu można wejść do prezentacji (min)                       // przewidywany czas (min)
                           // adres Etapu 2
   smsAccess:"Dzień dobry, obejrzałem/am prezentację Etapu 1 projektu Kierunek Online i chciałbym/chciałabym poznać kolejne kroki. Proszę o dalsze informacje.",
-  testCode:"",            // wpisane w polu imienia startuje prezentację (do testów – usuń przed publikacją)
+  testCode:"dostepprzemeklider",            // wpisane w polu imienia startuje prezentację (do testów – usuń przed publikacją)
   links:{privacy:"polityka-prywatnosci/",terms:"regulamin/"},              // adresy polityki prywatności i regulaminu
   project:{name:"Kierunek Online",leader:"Przemysław Szczepański"}
 };
@@ -78,7 +76,8 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&q
 const BRAND=()=>`<span style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle"><img src="${document.querySelector('link[rel=icon]').getAttribute('href')}" alt="" height="40" style="height:40px;width:auto;max-width:220px;object-fit:contain" onerror="this.style.display='none';this.nextElementSibling.style.display='';this.nextElementSibling.nextElementSibling.style.display=''"><svg style="display:none" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs><path d="M3 25h6v-7h6v-7h6V5M16 9l5-5 5 5" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="display:none;letter-spacing:.16em">NEXT<span style="background:linear-gradient(90deg,#2dd4bf,#4f8cff);-webkit-background-clip:text;background-clip:text;color:transparent">LEVEL</span></b></span>`;
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let mode="gate",cur=0,NAME="",tm;const INT=new Set();
-try{if(sessionStorage.getItem("mode")=="pres"){mode="pres";cur=+sessionStorage.getItem("scr")||0}NAME=sessionStorage.getItem("nm")||""}catch(e){}
+let BYP=false,GR=0;try{BYP=sessionStorage.getItem("byp")=="1";GR=+sessionStorage.getItem("gr")||0;if(sessionStorage.getItem("mode")=="pres"){mode="pres";cur=+sessionStorage.getItem("scr")||0}NAME=sessionStorage.getItem("nm")||""}catch(e){}
+const ok=()=>BYP||Date.now()<GR;
 const save=()=>{try{sessionStorage.setItem("mode",mode);sessionStorage.setItem("scr",cur)}catch(e){}};
 const card=(i,t,p,c="")=>`<div class="card ${c}"><div class="ic">${i}</div><h3>${t}</h3><p>${p}</p></div>`;
 
@@ -120,26 +119,26 @@ SLO[7]
 ];
 /* ----- prezentacja ----- */
 function render(){
-  if(mode=="gate")return gate();
+  if(mode=="pres"&&!ok())mode="gate";if(mode=="gate")return gate();
   $(".top").style.display=$(".nav").style.display="";document.body.classList.add("pres");
   $("#app").innerHTML=`<section class="scr">${SL[cur]()}</section>`;
   $("#cnt").textContent=`${cur+1} / ${SL.length} · ok. ${Math.max(1,Math.round(CONFIG.presentationMin*(SL.length-cur)/SL.length))} min`;$("#pb").style.width=((cur+1)/SL.length*100)+"%";
   $("#back").disabled=cur==0;$("#next").style.display=cur==SL.length-1?"none":"";
   document.querySelectorAll(".scr>*").forEach((e,i)=>e.style.animationDelay=i*.1+"s");
   document.querySelectorAll(".chips button[data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v,T=b.dataset.s?SELF:INT;T.has(v)?T.delete(v):T.add(v);b.classList.toggle("on");b.setAttribute("aria-pressed",T.has(v));$("#im").textContent=T.size?"Dziękujemy. To nie jest zgoda ani zobowiązanie – pomaga tylko dopasować prezentację.":""});
-  window.scrollTo({top:0,behavior:"smooth"});save();
+  window.scrollTo(0,0);save();
 }
-function go(n){const s=$(".scr"),m=Math.max(0,Math.min(SL.length-1,n));if(s&&!RM&&m!=cur){s.classList.add("out");setTimeout(()=>{cur=m;render()},220)}else{cur=m;render()}}
+function go(n){cur=Math.max(0,Math.min(SL.length-1,n));render()}
 $("#next").onclick=()=>go(cur+1);$("#back").onclick=()=>go(cur-1);
 $("#fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
 addEventListener("keydown",e=>{if(mode!="pres"||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});
 
 /* ----- poczekalnia i harmonogram ----- */
-const L=()=>CONFIG.presentationMin*6e4;
-const nextT=()=>{const n=Date.now();return CONFIG.schedule.map(x=>new Date(x).getTime()).filter(t=>!isNaN(t)).sort((a,b)=>a-b).find(t=>t+L()>n)||null};
+const L=()=>CONFIG.presentationMin*6e4,W=()=>CONFIG.accessMin*6e4;
+const nextT=()=>{const n=Date.now();return CONFIG.schedule.map(x=>new Date(x).getTime()).filter(t=>!isNaN(t)).sort((a,b)=>a-b).find(t=>t+W()>n)||null};
 const fd=t=>new Date(t).toLocaleString("pl-PL",{timeZone:"Europe/Warsaw",weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
 const u=(v,l)=>`<span><b>${String(v).padStart(2,"0")}</b><i>${l}</i></span>`;
-function startPres(){clearInterval(tm);mode="pres";cur=0;save();render()}
+function startPres(byp){if(byp){BYP=true;try{sessionStorage.setItem("byp","1")}catch(e){}}else{GR=Date.now()+W();try{sessionStorage.setItem("gr",GR)}catch(e){}}clearInterval(tm);mode="pres";cur=0;save();render()}
 function gate(){
   clearInterval(tm);document.body.classList.remove("pres");$(".top").style.display=$(".nav").style.display="none";
   const t=nextT(),was=t&&t>Date.now(),ph=CONFIG.leaderPhone.replace(/[^\d+]/g,""),z=x=>new Date(x).toISOString().replace(/[-:]|\.\d{3}/g,"");
@@ -151,169 +150,9 @@ ${t?`<div class="card" style="text-align:center"><div class="sub">${fd(t)}</div>
 <div class="card" style="margin:14px 0"><label for="nm" class="fine">Imię (opcjonalnie)</label><input id="nm" class="fld" maxlength="30" autocomplete="given-name" placeholder="Twoje imię" value="${esc(NAME)}"></div>
 <div style="display:grid;gap:10px"><a class="btn big" href="${sms}">ZAREZERWUJ MIEJSCE</a>${t?`<a class="btn g" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Prezentacja – Kierunek Online")}&dates=${z(t)}/${z(t+L())}">Dodaj do kalendarza</a>`:""}<button class="btn g" id="go0" style="display:none">Rozpocznij prezentację od początku</button></div>
 <p class="fine" style="margin-top:14px">„Zarezerwuj miejsce” otwiera SMS do prowadzącego – wysyłasz go sam. Dobrowolna współpraca promocyjna rozliczana prowizyjnie; nie etat ani stała pensja, zarobki nie są gwarantowane.</p></section>`;
-  const n=$("#nm");n.oninput=()=>{if(CONFIG.testCode&&n.value.trim().toUpperCase()==CONFIG.testCode){NAME="";try{sessionStorage.removeItem("nm")}catch(e){}return startPres()}NAME=n.value.trim().slice(0,30);try{sessionStorage.setItem("nm",NAME)}catch(e){}};
-  const go0=$("#go0");go0.onclick=startPres;
-  const tick=()=>{if(!t){go0.style.display="";return}const d=t-Date.now();
-    if(d<=0){if(was)return startPres();$("#cd").innerHTML="";$("#cl").textContent="Prezentacja już trwa – możesz obejrzeć ją od początku.";go0.style.display="";return}
-    const s=Math.floor(d/1e3);$("#cd").innerHTML=u(Math.floor(s/86400),"dni")+u(Math.floor(s%86400/3600),"godz")+u(Math.floor(s%3600/60),"min")+u(s%60,"sek");$("#cl").textContent="do rozpoczęcia"};
-  tick();tm=setInterval(tick,1000);
-}
-
-/* ----- stopka ----- */
-{const l=CONFIG.links,a=(h,t)=>h?`<a href="${esc(h)}" style="color:var(--teal)">${t}</a>`:`<span class="ph">${t}</span>`;
-$("#hb").innerHTML=BRAND();
-$("#ft").innerHTML=`<div>${BRAND()}</div><div style="margin-top:8px"><b style="color:var(--tx)">${esc(CONFIG.project.name)}</b><br>Prowadzący: ${esc(CONFIG.project.leader)}</div><div style="margin-top:10px;display:flex;gap:14px;flex-wrap:wrap">${a(l.privacy,"Polityka prywatności")}${a(l.terms,"Regulamin")}<a href="tel:${esc(CONFIG.leaderPhone)}" style="color:var(--teal)">Kontakt</a></div>`}
-render();
-</script>
-</body>
-</html><title>NEXTLEVEL – Kierunek Online | Etap 1</title>
-<meta name="claude:search" content="Strona marki NEXTLEVEL: poczekalnia webinarowa projektu Kierunek Online z licznikiem do startu i automatycznie uruchamianą prezentacją Etap 1 (8 slajdów) o różnych modelach działania online i współpracy afiliacyjnej, z przejściem do Etapu 2. Ciemny, nowoczesny panel prezentacji.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="zdjecia/logo.png">
-<style>
-:root{--bg:#0b1020;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--tx:#f3f6ff;--mute:#a9b4d0;--teal:#2dd4bf;--blue:#4f8cff;--vio:#8b5cf6;--bad:#ff8a8a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.28),transparent),radial-gradient(800px 500px at -10% 10%,rgba(45,212,191,.16),transparent),var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(520px 420px at 20% 30%,rgba(79,140,255,.2),transparent),radial-gradient(520px 420px at 80% 70%,rgba(139,92,246,.2),transparent);animation:drift 18s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(4%,3%) scale(1.12)}}
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;backdrop-filter:blur(14px);background:rgba(11,16,32,.7);border-bottom:1px solid var(--line)}
-.top .in{max-width:900px;margin:auto;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
-.bar{height:3px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--blue),var(--vio));transition:width .5s}
-main{max-width:900px;margin:auto;padding:28px 18px 120px;min-height:calc(100vh - 160px)}
-body.pres main{display:flex;flex-direction:column;justify-content:center}
-.scr{animation:in .5s ease both}.scr>*,.grid>.card{animation:in .6s ease backwards}
-.scr.out{animation:out .22s ease forwards!important}
-@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes out{to{opacity:0;transform:translateX(-24px)}}
-h1{font-size:clamp(30px,8vw,54px);line-height:1.06;margin:.2em 0 .3em;letter-spacing:-.02em}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--teal),var(--blue),var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{font-size:clamp(17px,4.4vw,22px);font-weight:600;color:#dfe6ff}p{color:var(--mute)}.fine{font-size:12.5px;color:var(--mute)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;transition:.25s}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:14px 0}
-.grid .card:hover{transform:translateY(-4px);border-color:var(--teal);box-shadow:0 10px 40px -12px rgba(45,212,191,.45)}
-.card h3{margin:.2em 0;font-size:17px}.card p{margin:.3em 0 0;font-size:14.5px}.ic{font-size:26px}
-@media(min-width:600px){.g7{grid-template-columns:1fr 1fr}.g7>.card:last-child{grid-column:1/-1}.g4{grid-template-columns:1fr 1fr}}
-.info{border-left:4px solid var(--vio);background:rgba(139,92,246,.1)}.info p,.info li{color:#dfe6ff}
-.hero{margin:20px 0;height:170px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(79,140,255,.25),rgba(139,92,246,.25));display:grid;place-items:center}
-.hero .s{width:70%;max-width:360px;height:110px;display:flex;align-items:flex-end;gap:7px}.hero i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(var(--teal),var(--blue));animation:g 2.4s ease-in-out infinite alternate}
-.hero i:nth-child(1){height:30%}.hero i:nth-child(2){height:45%;animation-delay:.2s}.hero i:nth-child(3){height:60%;animation-delay:.4s}.hero i:nth-child(4){height:80%;animation-delay:.6s}.hero i:nth-child(5){height:100%;animation-delay:.8s}
-@keyframes g{to{filter:brightness(1.4)}}
-.road{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.road .on{border-color:var(--teal);box-shadow:0 0 40px -16px var(--teal)}.road .no{color:var(--teal);font-weight:800;letter-spacing:.1em;font-size:13px}
-.btn{appearance:none;border:0;cursor:pointer;font:700 15px inherit;font-family:inherit;color:#06101f;padding:16px 26px;border-radius:14px;background:linear-gradient(90deg,var(--teal),var(--blue));transition:.2s;text-decoration:none;display:inline-block;text-align:center;min-height:48px}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--teal)}.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--line)}.btn.big{width:100%;font-size:17px;padding:19px}.btn[disabled]{opacity:.4;pointer-events:none}
-.chips{display:flex;gap:10px;flex-wrap:wrap}.chips button{flex:1 1 220px;padding:14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--tx);font:600 15px inherit;font-family:inherit;cursor:pointer;min-height:48px;transition:.25s}
-.chips button.on{background:linear-gradient(90deg,var(--teal),var(--blue));color:#06101f;border-color:transparent;animation:pop .4s}@keyframes pop{50%{transform:scale(1.05)}}
-.fld{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);font:inherit;margin-top:6px}
-.cdn{display:flex;gap:10px;justify-content:center;margin:12px 0}.cdn span{min-width:64px;padding:10px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}.cdn b{display:block;font-size:clamp(26px,8vw,40px);font-variant-numeric:tabular-nums;color:var(--teal)}.cdn i{font-style:normal;font-size:11px;color:var(--mute);text-transform:uppercase}
-.nav{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 40%);z-index:4}.nav div{max-width:900px;margin:auto;display:flex;gap:10px}.nav .btn{flex:1}
-.fsb{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;cursor:pointer;padding:2px 8px}
-.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}.nd{padding:9px 13px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;animation:in .5s ease backwards}.ar{color:var(--teal)}
-details.card{margin:10px 0;padding:14px 18px}details summary{cursor:pointer;font-weight:700}details p{margin:.6em 0 0}
-.ph{color:var(--mute);border:1px dashed var(--line);padding:2px 8px;border-radius:8px;font-size:13px}
-footer{max-width:900px;margin:auto;padding:24px 18px 110px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
-:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="top"><div class="in"><span><span id="hb"></span> <button id="fs" class="fsb" aria-label="Pełny ekran">⛶</button></span><span id="cnt"></span></div><div class="bar"><i id="pb"></i></div></div>
-<main id="app"></main>
-<footer id="ft"></footer>
-<div class="nav"><div><button class="btn g" id="back">← Wstecz</button><button class="btn" id="next">Dalej →</button></div></div>
-<script>
-/* ===== KONFIGURACJA – edytuj tylko tutaj ===== */
-const CONFIG={
-  leaderPhone:"+48661552316",
-  schedule:[], // terminy prezentacji (ISO ze strefą: +01:00 zimą, +02:00 latem)
-  presentationMin:15,                       // przewidywany czas (min)
-                          // adres Etapu 2
-  smsAccess:"Dzień dobry, obejrzałem/am prezentację Etapu 1 projektu Kierunek Online i chciałbym/chciałabym poznać kolejne kroki. Proszę o dalsze informacje.",
-  testCode:"",            // wpisane w polu imienia startuje prezentację (do testów – usuń przed publikacją)
-  links:{privacy:"polityka-prywatnosci/",terms:"regulamin/"},              // adresy polityki prywatności i regulaminu
-  project:{name:"Kierunek Online",leader:"Przemysław Szczepański"}
-};
-/* ============================================= */
-const $=s=>document.querySelector(s);
-const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const BRAND=()=>`<span style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle"><img src="${document.querySelector('link[rel=icon]').getAttribute('href')}" alt="" width="26" height="26" style="object-fit:contain" onerror="this.style.display='none';this.nextElementSibling.style.display='';this.nextElementSibling.nextElementSibling.style.display=''"><svg style="display:none" width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#2dd4bf"/><stop offset="1" stop-color="#4f8cff"/></linearGradient></defs><path d="M3 25h6v-7h6v-7h6V5M16 9l5-5 5 5" stroke="url(#lg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b style="display:none;letter-spacing:.16em">NEXT<span style="background:linear-gradient(90deg,#2dd4bf,#4f8cff);-webkit-background-clip:text;background-clip:text;color:transparent">LEVEL</span></b></span>`;
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let mode="gate",cur=0,NAME="",tm;const INT=new Set();
-try{if(sessionStorage.getItem("mode")=="pres"){mode="pres";cur=+sessionStorage.getItem("scr")||0}NAME=sessionStorage.getItem("nm")||""}catch(e){}
-const save=()=>{try{sessionStorage.setItem("mode",mode);sessionStorage.setItem("scr",cur)}catch(e){}};
-const card=(i,t,p,c="")=>`<div class="card ${c}"><div class="ic">${i}</div><h3>${t}</h3><p>${p}</p></div>`;
-
-/* ----- slajdy ----- */
-const SLO=[
-()=>`<div class="logo">${BRAND()}</div><p class="fine" style="letter-spacing:.16em;margin:14px 0 0">ETAP 1 Z 3</p><h1>Twoja nowa perspektywa na <em>możliwości działania online</em></h1><p class="sub">Poznaj, jak może wyglądać współpraca przez internet i jakie modele działania istnieją. Na końcu zobaczysz, czym zajmuje się ten projekt.</p><div class="hero" aria-hidden="true"><div class="s"><i></i><i></i><i></i><i></i><i></i></div></div><button class="btn big" onclick="go(1)">ROZPOCZNIJ PREZENTACJĘ</button>`,
-()=>`<h1>To nie jedyny sposób <em>działania w internecie</em></h1><div class="grid g7">${[["🧪","Testowanie aplikacji","Sprawdzasz funkcje i zgłaszasz błędy."],["🎮","Testowanie gier","Grasz według wskazówek i opisujesz uwagi."],["🛡️","Moderowanie społeczności","Dbasz o porządek w grupach i na forach."],["✍️","Tworzenie treści","Przygotowujesz teksty, grafiki lub wideo."],["🎧","Obsługa klienta online","Odpowiadasz na pytania klientów."],["📈","Marketing internetowy","Promujesz marki i produkty w sieci."],["🤝","Współpraca partnerska","Polecasz oferty partnerów i możesz otrzymać prowizję."]].map(x=>card(...x)).join("")}</div><div class="card info"><p style="margin:0">To przegląd różnych modeli aktywności online. <b>Nie wszystkie są ofertami dostępnymi w NEXTLEVEL</b> – co dokładnie robimy, wyjaśniamy dalej.</p></div>`,
-()=>`<h1>Cztery różne <em>formy współpracy</em></h1><div class="grid g4">${card("📄","Umowa","Np. umowa o pracę: ustalone zasady i wynagrodzenie od pracodawcy.")}${card("🧰","Własne usługi","Działasz samodzielnie i ustalasz warunki z klientem.")}${card("📊","Współpraca prowizyjna","Wynagrodzenie zależy od rezultatów określonych w zasadach współpracy.")}${card("🔗","Marketing afiliacyjny","Rodzaj współpracy prowizyjnej: polecasz ofertę partnera linkiem, prowizja po zaakceptowanym wyniku.")}</div><p class="fine">Ten projekt dotyczy ostatniej z form.</p>`,
-()=>`<h1>Jak to wygląda <em>w praktyce?</em></h1><div class="grid g4">${card("🧪","Tester aplikacji","Sprawdza funkcjonalność i zgłasza błędy.")}${card("🛡️","Moderator","Dba o porządek w społeczności.")}${card("✍️","Twórca treści","Przygotowuje materiały dla odbiorców.")}${card("🔗","Partner promocyjny","Przedstawia odbiorcom ofertę za pomocą odpowiednio oznaczonego linku partnerskiego.")}</div>`,
-()=>`<h1>Co najbardziej Cię interesuje <em>w działaniu online?</em></h1><p class="sub">Zaznacz, co jest dla Ciebie ważne (opcjonalnie, możesz wybrać kilka).</p><div class="chips">${["większa elastyczność czasu","możliwość działania z domu","zdobywanie nowych umiejętności","dodatkowe źródło przychodu","rozwój w marketingu internetowym","samodzielna organizacja pracy"].map(v=>`<button class="${INT.has(v)?"on":""}" aria-pressed="${INT.has(v)}" data-v="${v}">${v}</button>`).join("")}</div><p class="fine" id="im" style="margin-top:12px" aria-live="polite"></p>`,
-()=>`<h1>Czym zajmuje się <em>ten projekt</em></h1>${INT.size?`<p class="sub">Obszary, które Cię ciekawią: ${[...INT].join(", ")}. Ten projekt dotyczy jednak afiliacji.</p>`:""}<div class="card info"><ul style="margin:0;padding-left:20px;line-height:1.9"><li>Poznajesz możliwości współpracy online.</li><li>Jednym z modeli w projekcie jest <b>marketing afiliacyjny</b>: polecasz oferty partnerów za pomocą linków partnerskich.</li><li>Wynagrodzenie może zależeć od prawidłowo zrealizowanych i zaakceptowanych działań.</li><li>Wysokość prowizji zależy od konkretnej kampanii.</li><li>Nie ma gwarantowanego wynagrodzenia ani stałej pensji.</li><li>To nie jest oferta zatrudnienia.</li></ul></div>`,
-()=>`<h1>Trzy etapy, <em>jedna ścieżka</em></h1><div class="road"><div class="card on"><div class="no">ETAP 1 · TERAZ</div><h3>Poznanie projektu</h3><p>Możliwości działania online i model współpracy.</p></div><div class="card"><div class="no">ETAP 2</div><h3>Mechanizm działania</h3><p>Programy partnerskie, prowizje i zasady kampanii.</p></div><div class="card"><div class="no">ETAP 3</div><h3>Organizacja współpracy</h3><p>Narzędzia i zasady samodzielnego działania.</p></div></div><p class="fine" style="margin-top:14px">Ukończenie etapów nie gwarantuje przyjęcia do pracy, wynagrodzenia ani dostępu do określonych kampanii.</p>`,
-()=>{const ph=CONFIG.leaderPhone.replace(/[^\d+]/g,"");return`<h1>Dobra robota! <em>Czas na kolejny krok.</em></h1><p class="sub">To dopiero początek. Jeśli chcesz kontynuować i poznać dostępne możliwości, napisz do mnie SMS-em.</p><p>Przeprowadzę Cię przez kolejne kroki i przekażę Ci potrzebne informacje.</p><a class="btn big" style="margin-top:18px" href="sms:${ph}?&body=${encodeURIComponent(CONFIG.smsAccess)}">WYŚLIJ SMS I ZACZNIJMY</a><p class="fine" style="margin-top:10px">SMS otworzy wiadomość w Twojej aplikacji. Wysyłasz ją samodzielnie.</p><p class="sub" style="margin-top:18px">Do zobaczenia po drugiej stronie!</p>`}
-];
-
-const SELF=new Set();
-function fb(b,t){b.closest(".card").querySelector(".fine").textContent=t}
-const D=(t,b)=>`<details class="card"><summary>${t}</summary><p>${b}</p></details>`;
-const FLOW=a=>`<div class="fl">${a.map((t,i)=>`${i?'<span class="ar">→</span>':''}<span class="nd" style="animation-delay:${i*.15}s">${t}</span>`).join("")}</div>`;
-const SUM=t=>`<div class="card info" style="margin-top:14px"><p style="margin:0"><b>W skrócie:</b> ${t}</p></div>`;
-const H=(a,b)=>`<h1>${a} <em>${b}</em></h1>`;
-const SL=[
-SLO[0],
-()=>`${H("Internet jako","przestrzeń możliwości")}<p class="sub">Coraz więcej zadań, usług i form współpracy przeniosło się do sieci.</p><div class="grid">${card("🏠","Zadania zdalne","Wiele czynności można wykonać bez wychodzenia z domu.")}${card("🧾","Usługi online","Usługi można świadczyć klientom z różnych miejsc.")}${card("📣","Promocja w sieci","Firmy docierają do klientów przez internet i współpracują z partnerami.")}</div><div class="card"><b>Pytanie:</b> co z tego wynika?<div class="chips" style="margin-top:10px"><button onclick="fb(this,'Nie do końca – chodzi o różne formy działania, a nie o jedną gotową ofertę.')">Każdy dostanie gotową pracę</button><button onclick="fb(this,'Tak – internet daje różne sposoby działania, ale każdy ma własne zasady i wymagania.')">Istnieją różne sposoby działania</button></div><p class="fine" style="margin:8px 0 0" aria-live="polite"></p></div>`,
-()=>SLO[1]()+`<div class="card" style="margin-top:14px"><b>Który obszar najbardziej Cię ciekawi?</b> (opcjonalnie)<div class="chips" style="margin-top:10px">${["testowanie","treści","moderowanie","marketing"].map(v=>`<button data-v="${v}" class="${INT.has(v)?"on":""}">${v}</button>`).join("")}</div><p class="fine" id="im" style="margin:8px 0 0" aria-live="polite"></p></div>`,
-()=>`${H("Praca zdalna a","współpraca online")}<div class="grid g4">${card("🏢","Praca zdalna","Zwykle zatrudnienie: pracodawca określa zadania i płaci wynagrodzenie, a Ty pracujesz poza biurem.")}${card("🧭","Współpraca online","Często działalność niezależna: sam decydujesz, co robisz, i rozliczasz się według zasad współpracy.")}</div>${D("Różnica w praktyce","Przy zatrudnieniu zwykle obowiązuje umowa o pracę. Przy współpracy niezależnej wynagrodzenie, obowiązki i ryzyko zależą od zasad ustalonych z partnerem.")}${SUM("praca zdalna to miejsce wykonywania pracy, a współpraca online – sposób organizacji współpracy.")}`,
-SLO[2],
-()=>`${H("Testowanie","aplikacji i serwisów")}<p>Przykład aktywności: sprawdzasz produkt i zgłaszasz uwagi.</p>${FLOW(["Instrukcja","Test funkcji","Zgłoszenie błędów","Informacja zwrotna"])}${D("Wymagania","Dokładność, cierpliwość i umiejętność jasnego opisywania problemów.")}${D("Ograniczenia","Zadania i wynagrodzenie ustala zleceniodawca. To tylko przykład – nie jest to oferta w tym projekcie.")}`,
-()=>`${H("Tworzenie","treści")}<div class="grid g4">${card("✍️","Teksty","Artykuły, opisy, newslettery.")}${card("🎨","Grafika","Plansze, ilustracje, projekty.")}${card("🎬","Wideo i audio","Filmy, podcasty, nagrania.")}${card("📱","Media społecznościowe","Posty i materiały dla odbiorców.")}</div>${D("Potrzebne umiejętności","Pomysłowość, regularność, znajomość narzędzi oraz zasad praw autorskich.")}`,
-()=>`${H("Moderowanie","społeczności")}<p>Moderator dba o porządek i dobrą atmosferę w grupie.</p>${FLOW(["Zasady grupy","Obserwacja","Reakcja na naruszenia","Pomoc członkom"])}${D("Zakres obowiązków","Stosowanie regulaminu, odpowiadanie na zgłoszenia, usuwanie niedozwolonych treści.")}${D("Odpowiedzialność","Bezstronność, szacunek dla prywatności i ochrona danych członków społeczności.")}`,
-()=>`${H("Marketing","internetowy")}<div class="grid g4">${card("🎯","Materiały promocyjne","Przygotowanie treści przedstawiających ofertę.")}${card("📡","Dobór kanałów","Gdzie i jak docierać do odbiorców.")}${card("📊","Analiza wyników","Kliknięcia, zapytania, zaakceptowane wyniki.")}${card("⚖️","Zgodność z zasadami","Przestrzeganie regulaminów i oznaczanie reklam.")}</div>`,
-()=>`${H("Afiliacja","od podstaw")}<p class="sub">Afiliacja to polecanie produktów i usług, za które partner może otrzymać prowizję.</p>${FLOW(["Firma","Oferta","Partner z linkiem","Zainteresowana osoba","Zaakceptowany wynik","Prowizja"])}${D("Skąd może pochodzić prowizja?","Od reklamodawcy lub operatora programu – dopiero gdy osoba spełni warunki kampanii, a wynik zostanie zaakceptowany.")}${D("Czego to nie oznacza","Samo kliknięcie lub rejestracja nie gwarantuje prowizji. Nie jest to etat ani stabilne wynagrodzenie.")}`,
-()=>`${H("Przykład","współpracy afiliacyjnej")}<p>Schemat bez kwot – od materiału do ewentualnego rozliczenia.</p><div class="road">${["Partner przygotowuje oznaczony materiał z linkiem.","Osoba zainteresowana przechodzi na stronę reklamodawcy.","Sama czyta warunki i decyduje o skorzystaniu z oferty.","Operator weryfikuje spełnienie warunków kampanii.","Zaakceptowany wynik może dać prowizję; odrzucony – nie."].map((t,i)=>`<div class="card"><div class="no">KROK ${i+1}</div><p style="color:var(--tx)">${t}</p></div>`).join("")}</div>${SUM("to ilustracja mechanizmu, a nie prognoza przychodów.")}`,
-()=>`${H("Jak oceniając","oferty?")}${D("Regulamin","Zawsze ma pierwszeństwo przed ogólnymi instrukcjami.")}${D("Warunki","Co musi zrobić klient i kiedy wynik jest akceptowany.")}${D("Reklamodawca","Kto jest stroną oferty i jak można się z nim skontaktować.")}${D("Wymagania i ograniczenia","Dozwolone kanały, wykluczenia, terminy weryfikacji.")}${D("Ryzyka","Odrzucenie wyniku, zmiana warunków, niedopasowanie oferty do odbiorcy.")}`,
-()=>`${H("Bezpieczeństwo","danych i finansów")}${D("Ochrona danych","Nigdy nie podawaj haseł do bankowości, PIN-ów, kodów BLIK ani danych kart.")}${D("Umowy i produkty finansowe","Każda umowa ma skutki prawne. Czytaj warunki i nie składaj wniosków o produkty, którymi nie jesteś zainteresowany.")}${D("Zgody marketingowe","Są dobrowolne i osobne. Nie zaznaczaj ich bez przeczytania.")}<div class="card info" style="margin-top:14px"><p style="margin:0">Nie musisz otwierać żadnego produktu, żeby poznać ten projekt.</p></div>`,
-SLO[5],
-()=>`${H("Dla kogo jest","taka forma działania?")}<p>Zaznacz, co do Ciebie pasuje (opcjonalnie):</p><div class="chips">${["lubię uczyć się samodzielnie","mogę regularnie poświęcić czas","akceptuję, że wynik nie jest gwarantowany","potrafię czytać regulaminy"].map(v=>`<button data-v="${v}" data-s="1" class="${SELF.has(v)?"on":""}">${v}</button>`).join("")}</div><p class="fine" id="im" style="margin-top:10px" aria-live="polite"></p>${D("Kiedy ten model może nie być odpowiedni?","Gdy potrzebujesz stałej pensji, szybkich gwarantowanych przychodów albo nie chcesz czytać regulaminów.")}`,
-SLO[7]
-];
-/* ----- prezentacja ----- */
-function render(){
-  if(mode=="gate")return gate();
-  $(".top").style.display=$(".nav").style.display="";document.body.classList.add("pres");
-  $("#app").innerHTML=`<section class="scr">${SL[cur]()}</section>`;
-  $("#cnt").textContent=`${cur+1} / ${SL.length} · ok. ${Math.max(1,Math.round(CONFIG.presentationMin*(SL.length-cur)/SL.length))} min`;$("#pb").style.width=((cur+1)/SL.length*100)+"%";
-  $("#back").disabled=cur==0;$("#next").style.display=cur==SL.length-1?"none":"";
-  document.querySelectorAll(".scr>*").forEach((e,i)=>e.style.animationDelay=i*.1+"s");
-  document.querySelectorAll(".chips button[data-v]").forEach(b=>b.onclick=()=>{const v=b.dataset.v,T=b.dataset.s?SELF:INT;T.has(v)?T.delete(v):T.add(v);b.classList.toggle("on");b.setAttribute("aria-pressed",T.has(v));$("#im").textContent=T.size?"Dziękujemy. To nie jest zgoda ani zobowiązanie – pomaga tylko dopasować prezentację.":""});
-  window.scrollTo({top:0,behavior:"smooth"});save();
-}
-function go(n){const s=$(".scr"),m=Math.max(0,Math.min(SL.length-1,n));if(s&&!RM&&m!=cur){s.classList.add("out");setTimeout(()=>{cur=m;render()},220)}else{cur=m;render()}}
-$("#next").onclick=()=>go(cur+1);$("#back").onclick=()=>go(cur-1);
-$("#fs").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
-addEventListener("keydown",e=>{if(mode!="pres"||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)});
-
-/* ----- poczekalnia i harmonogram ----- */
-const L=()=>CONFIG.presentationMin*6e4;
-const nextT=()=>{const n=Date.now();return CONFIG.schedule.map(x=>new Date(x).getTime()).filter(t=>!isNaN(t)).sort((a,b)=>a-b).find(t=>t+L()>n)||null};
-const fd=t=>new Date(t).toLocaleString("pl-PL",{timeZone:"Europe/Warsaw",weekday:"long",day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"});
-const u=(v,l)=>`<span><b>${String(v).padStart(2,"0")}</b><i>${l}</i></span>`;
-function startPres(){clearInterval(tm);mode="pres";cur=0;save();render()}
-function gate(){
-  clearInterval(tm);document.body.classList.remove("pres");$(".top").style.display=$(".nav").style.display="none";
-  const t=nextT(),was=t&&t>Date.now(),ph=CONFIG.leaderPhone.replace(/[^\d+]/g,""),z=x=>new Date(x).toISOString().replace(/[-:]|\.\d{3}/g,"");
-  const sms="sms:"+ph+"?&body="+encodeURIComponent("Dzień dobry, chcę zarezerwować miejsce na prezentację projektu"+(t?" ("+fd(t)+")":"")+".");
-  $("#app").innerHTML=`<section class="scr"><div class="logo">${BRAND()}</div><div class="sub" style="margin:8px 0">${esc(CONFIG.project.name)}</div><p class="fine" style="letter-spacing:.2em;text-transform:uppercase;margin:0">Najbliższa prezentacja</p>
-<h1>Nie musisz mieć gotowego planu. <em>Wystarczy, że zaczniesz.</em></h1>
-${t?`<div class="card" style="text-align:center"><div class="sub">${fd(t)}</div><div class="cdn" id="cd"></div><div class="fine" id="cl"></div></div>`:`<div class="card"><p style="margin:0">Termin najbliższej prezentacji zostanie ogłoszony.</p></div>`}
-<p style="margin-top:14px">Przewidywany czas: ok. ${CONFIG.presentationMin} min. <b style="color:var(--tx)">Prezentacja rozpocznie się automatycznie</b> – nie musisz niczego potwierdzać ani zakładać konta.</p>
-<div class="card" style="margin:14px 0"><label for="nm" class="fine">Imię (opcjonalnie)</label><input id="nm" class="fld" maxlength="30" autocomplete="given-name" placeholder="Twoje imię" value="${esc(NAME)}"></div>
-<div style="display:grid;gap:10px"><a class="btn big" href="${sms}">ZAREZERWUJ MIEJSCE</a>${t?`<a class="btn g" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("Prezentacja – Kierunek Online")}&dates=${z(t)}/${z(t+L())}">Dodaj do kalendarza</a>`:""}<button class="btn g" id="go0" style="display:none">Rozpocznij prezentację od początku</button></div>
-<p class="fine" style="margin-top:14px">„Zarezerwuj miejsce” otwiera SMS do prowadzącego – wysyłasz go sam. Dobrowolna współpraca promocyjna rozliczana prowizyjnie; nie etat ani stała pensja, zarobki nie są gwarantowane.</p></section>`;
-  const n=$("#nm");n.oninput=()=>{if(CONFIG.testCode&&n.value.trim().toUpperCase()==CONFIG.testCode){NAME="";try{sessionStorage.removeItem("nm")}catch(e){}return startPres()}NAME=n.value.trim().slice(0,30);try{sessionStorage.setItem("nm",NAME)}catch(e){}};
-  const go0=$("#go0");go0.onclick=startPres;
-  const tick=()=>{if(!t){go0.style.display="";return}const d=t-Date.now();
+  const n=$("#nm");n.oninput=()=>{if(CONFIG.testCode&&n.value.trim().toLowerCase()==CONFIG.testCode.toLowerCase()){NAME="";try{sessionStorage.removeItem("nm")}catch(e){}return startPres(true)}NAME=n.value.trim().slice(0,30);try{sessionStorage.setItem("nm",NAME)}catch(e){}};
+  const go0=$("#go0");go0.onclick=()=>startPres();
+  const tick=()=>{if(!t)return;const d=t-Date.now();
     if(d<=0){if(was)return startPres();$("#cd").innerHTML="";$("#cl").textContent="Prezentacja już trwa – możesz obejrzeć ją od początku.";go0.style.display="";return}
     const s=Math.floor(d/1e3);$("#cd").innerHTML=u(Math.floor(s/86400),"dni")+u(Math.floor(s%86400/3600),"godz")+u(Math.floor(s%3600/60),"min")+u(s%60,"sek");$("#cl").textContent="do rozpoczęcia"};
   tick();tm=setInterval(tick,1000);
